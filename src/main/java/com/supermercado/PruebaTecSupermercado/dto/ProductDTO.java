@@ -6,12 +6,12 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder // patrón de diseño Builder
-public class ProductoDTO {
+public class ProductDTO {
 
     private Long id;
-    private String nombre;
-    private String categoria;
-    private Double precio;
-    private int cantidad;
+    private String name;
+    private String category;
+    private Double price;
+    private int quantity;
 
 }

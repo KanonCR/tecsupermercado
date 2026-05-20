@@ -15,20 +15,20 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-public class Venta {
+public class Sale {
    @Id
    @GeneratedValue(strategy = GenerationType.IDENTITY) // estrategia de generación del ID ya sea incremental etc
    private Long id;
-   private LocalDate fecha; //LocalDate toma el formato port defecto
-   private String estado;
+   private LocalDate date; //LocalDate toma el formato port defecto
+   private String status;
    private Double total;
    @ManyToOne // muchas ventas van a estar asociadas a esta sucursal
-   private Sucursal sucursal; // relación de venta con sucursal (una venta tiene una sucursal)
+   private Branch branch; // relación de venta con sucursal (una venta tiene una sucursal)
 
    // con la relación bidireccional  no hace falta crea el repository de DetalleVenta ya JPA lo hace
-   @OneToMany(mappedBy = "venta", cascade = CascadeType.ALL, orphanRemoval = true,
+   @OneToMany(mappedBy = "sale", cascade = CascadeType.ALL, orphanRemoval = true,
                fetch = FetchType.EAGER) //1 n de venta a detalle de venta, siempre en mappeBy va el nombre que esta en DetalleVenta
-   private List<DetalleVenta> detalle = new ArrayList<>();
+   private List<SaleDetail> detail = new ArrayList<>();
 
 
 }//

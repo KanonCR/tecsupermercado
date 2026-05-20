@@ -11,13 +11,13 @@ import lombok.*;
 @NoArgsConstructor
 @Builder
 @Entity
-public class Producto {
+public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) // estrategia de generación del ID ya sea incremental etc
     private Long id;
-    private String nombre;
-    private String categoria;
-    private Double precio;
-    private int cantidad;
+    private String name;
+    private String category;
+    private Double price;
+    private int quantity;
 
 }//

@@ -11,15 +11,15 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class VentaDTO {
+public class SaleDTO {
     //Datos de la venta
     private Long id;
-    private LocalDate fecha; //LocalDate toma el formato port defecto
-    private String estado;
+    private LocalDate date; //LocalDate toma el formato port defecto
+    private String status;
     //Datos de la sucursal
-    private Long idSucursal;
+    private Long idBranch;
     //Lista de detalles
-    private List<DetalleVentaDTO> detalle;
+    private List<SaleDetailDTO> detail;
 
     //Total de la venta
     private Double total;

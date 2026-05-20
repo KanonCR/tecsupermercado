@@ -8,13 +8,13 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class DetalleVentaDTO {
+public class SaleDetailDTO {
 
     private Long id;
     //Detalle
-    private String nombreProducto;
-    private Integer cantidadProducto;
-    private Double precio;
+    private String productName;
+    private Integer productQuantity;
+    private Double price;
     //campo calculado
     private Double subtotal;
 

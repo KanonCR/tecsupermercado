@@ -6,9 +6,9 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class SucursalDTO {
+public class BranchDTO {
     //Los DTO sirven para transferir datos es decir mostrar datos en particular
     private Long id;
-    private String nombre;
-    private String direccion;
+    private String name;
+    private String address;
 }

@@ -1,7 +1,7 @@
 package com.supermercado.PruebaTecSupermercado.controller;
 
-import com.supermercado.PruebaTecSupermercado.dto.VentaDTO;
-import com.supermercado.PruebaTecSupermercado.service.IVentaService;
+import com.supermercado.PruebaTecSupermercado.dto.SaleDTO;
+import com.supermercado.PruebaTecSupermercado.service.ISaleService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -11,14 +11,14 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/ventas")
-public class VentaController {
+public class SaleController {
 
     @Autowired
-    private IVentaService ventaService;
+    private ISaleService ventaService;
 
     @GetMapping
-    public ResponseEntity<List<VentaDTO>> traerVentas() {
-        return ResponseEntity.ok(ventaService.traerVentas());
+    public ResponseEntity<List<SaleDTO>> traerVentas() {
+        return ResponseEntity.ok(ventaService.obtainSales());
     }
 
     /**
@@ -27,22 +27,22 @@ public class VentaController {
      *
      */
     @PostMapping
-    public ResponseEntity<VentaDTO> create(@RequestBody VentaDTO dto) {
-        VentaDTO created = ventaService.crearVenta(dto);
+    public ResponseEntity<SaleDTO> create(@RequestBody SaleDTO dto) {
+        SaleDTO created = ventaService.createSale(dto);
         return ResponseEntity.created(URI.create("/api/ventas/" + created.getId()))
                 .body(created);
     }
 
     @PutMapping("/{id}")
-    public VentaDTO actualizar(@PathVariable Long id, @RequestBody VentaDTO dto) {
+    public SaleDTO actualizar(@PathVariable Long id, @RequestBody SaleDTO dto) {
         // Actualiza fecha, estado, idSucursal, total y reemplaza el detalle(datos del DTO)
 
-        return ventaService.actualizarVenta(id, dto);
+        return ventaService.updateSale(id, dto);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
-        ventaService.eliminarVenta(id);
+        ventaService.removeSale(id);
         return ResponseEntity.noContent().build();
     }
 
